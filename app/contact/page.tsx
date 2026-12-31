@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/interaction/ContactForm";
-import { FilmBand } from "@/components/media/FilmBand";
-import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import { filmClips } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -31,18 +28,6 @@ export default function ContactPage() {
           {"Say "}
           <em className="italic text-shu">hello.</em>
         </SplitText>
-
-        <div className="mt-10">
-          <Reveal>
-            <FilmBand
-              clip={filmClips.bokeh}
-              ratio="aspect-[16/6] sm:aspect-[21/6]"
-              videoClassName="saturate-[0.85] contrast-[1.04] brightness-[0.78]"
-              caption="Fig. — Traffic lights, out of focus"
-              credit="Blurred abstract car lights at night — Mixkit"
-            />
-          </Reveal>
-        </div>
 
         <div className="mt-12 grid gap-14 md:grid-cols-12">
           <div className="md:col-span-5">

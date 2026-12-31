@@ -1,4 +1,3 @@
-import { ParallaxImage } from "@/components/media/ParallaxImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -64,52 +63,12 @@ export function InterestsSection() {
         </Reveal>
       </div>
 
-      <div className="mt-14 space-y-16 md:mt-20 md:space-y-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <ParallaxImage
-              src="/media/editorial/particles.jpg"
-              alt="Black and white abstract texture with scattered particles"
-              ratio="aspect-[3/4]"
-              sizes="(min-width: 1024px) 30vw, 100vw"
-              strength={6}
-              caption="Fig. 03 — Signal, gathered"
-              credit="Pexels"
-              imgClassName="grayscale contrast-[1.04]"
-            />
-          </Reveal>
-
-          <div className="lg:col-span-7 lg:col-start-6">
-            <ol className="border-t border-paper/15">
-              {interests.slice(0, 3).map((item, index) => (
-                <InterestRow key={item.index} item={item} delay={index * 0.05} />
-              ))}
-            </ol>
-          </div>
-        </div>
-
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <div className="lg:col-span-7">
-            <ol className="border-t border-paper/15">
-              {interests.slice(3).map((item, index) => (
-                <InterestRow key={item.index} item={item} delay={index * 0.05} />
-              ))}
-            </ol>
-          </div>
-
-          <Reveal className="lg:col-span-4 lg:col-start-9" delay={0.1}>
-            <ParallaxImage
-              src="/media/editorial/curve.jpg"
-              alt="Stark concrete building corner in black and white"
-              ratio="aspect-[4/5]"
-              sizes="(min-width: 1024px) 30vw, 100vw"
-              strength={6}
-              caption="Fig. 04 — Structure, stripped back"
-              credit="Pexels"
-              imgClassName="grayscale contrast-[1.05]"
-            />
-          </Reveal>
-        </div>
+      <div className="mt-14 md:mt-20">
+        <ol className="border-t border-paper/15">
+          {interests.map((item, index) => (
+            <InterestRow key={item.index} item={item} delay={index * 0.05} />
+          ))}
+        </ol>
       </div>
     </section>
   );

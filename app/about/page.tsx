@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { Seal } from "@/components/brand/Seal";
-import { FilmBand } from "@/components/media/FilmBand";
-import { ParallaxImage } from "@/components/media/ParallaxImage";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { WorkIndex } from "@/components/project/WorkIndex";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
-import { filmClips } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "About",
@@ -81,20 +78,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="container-x mt-16 md:mt-24">
-        <Reveal>
-          <ParallaxImage
-            src="/media/hero/detail.jpg"
-            alt="Monochrome modern architecture in Bristol"
-            ratio="aspect-[16/10] lg:aspect-[21/9]"
-            sizes="100vw"
-            strength={7}
-            caption="Fig. 02 — Study in structure"
-            credit="Pexels"
-          />
-        </Reveal>
-      </div>
-
       <section className="mt-20 bg-paper text-ink md:mt-32">
         <div className="container-x py-20 md:py-28">
           <SectionHeading index="01" label="Principles" tone="light" />
@@ -122,28 +105,6 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section
-        aria-label="Film interlude"
-        className="container-x pt-16 md:pt-24"
-      >
-        <Reveal>
-          <FilmBand
-            clip={filmClips.rain}
-            ratio="aspect-[16/10] lg:aspect-[21/9]"
-            videoClassName="saturate-[0.82] contrast-[1.06] brightness-[0.85]"
-            eyebrow="The night practice — 夜"
-            title={
-              <>
-                Most of the work happens{" "}
-                <em className="italic text-shu">when the city is quiet.</em>
-              </>
-            }
-            caption="Fig. 03 — Rain on glass"
-            credit="Window on a rainy day — Mixkit"
-          />
-        </Reveal>
       </section>
 
       <section className="container-x py-20 md:py-28">

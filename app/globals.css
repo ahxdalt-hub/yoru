@@ -286,6 +286,54 @@ html.custom-cursor-enabled input[type="search"] {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
+@keyframes cursor-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
+}
+
+.glide-cursor-breath {
+  animation: cursor-breathe 4s ease-in-out infinite;
+}
+
+@keyframes night-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes night-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.night-orb {
+  animation: night-drift 14s ease-in-out infinite;
+}
+
+.night-orb-alt {
+  animation: night-drift 19s ease-in-out infinite reverse;
+}
+
+.night-glow {
+  animation: night-glow 8s ease-in-out infinite;
+}
+
 @keyframes scroll-cue {
   0% {
     transform: translateY(-100%);
@@ -309,6 +357,10 @@ html.custom-cursor-enabled input[type="search"] {
 
   .marquee-track,
   .pulse-dot,
+  .glide-cursor-breath,
+  .night-orb,
+  .night-orb-alt,
+  .night-glow,
   .scroll-cue {
     animation: none;
   }

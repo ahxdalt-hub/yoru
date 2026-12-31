@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useId } from "react";
+import { motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface BrandMarkProps {
@@ -8,6 +9,10 @@ interface BrandMarkProps {
   perked?: boolean;
   className?: string;
   title?: string;
+  peek?: MotionValue<number>;
+  gazeX?: MotionValue<number>;
+  gazeY?: MotionValue<number>;
+  earFlatten?: MotionValue<number>;
 }
 
 const spring = { type: "spring" as const, stiffness: 300, damping: 16 };
@@ -17,7 +22,34 @@ export function BrandMark({
   perked = false,
   className,
   title,
+  peek,
+  gazeX,
+  gazeY,
+  earFlatten,
 }: BrandMarkProps) {
+  const uid = useId().replace(/:/g, "");
+  const leftClipId = `eye-clip-l-${uid}`;
+  const rightClipId = `eye-clip-r-${uid}`;
+
+  const fallbackPeek = useMotionValue(perked ? 1 : 0.2);
+  const idle = useMotionValue(0);
+
+  useEffect(() => {
+    if (!peek) fallbackPeek.set(perked ? 1 : 0.2);
+  }, [peek, perked, fallbackPeek]);
+
+  const eyePeek = peek ?? fallbackPeek;
+  const gx = gazeX ?? idle;
+  const gy = gazeY ?? idle;
+  const flatten = earFlatten ?? idle;
+
+  const eyeScaleY = useTransform(eyePeek, [0, 1], [0.04, 1]);
+  const eyeScaleX = useTransform(eyePeek, [0, 1], [0.82, 1]);
+  const pupilX = useTransform(gx, [-1, 1], [-7, 7]);
+  const pupilY = useTransform(gy, [-1, 1], [-6, 6]);
+  const earRotateL = useTransform(flatten, [0, 1], [0, -14]);
+  const earRotateR = useTransform(flatten, [0, 1], [0, 14]);
+
   return (
     <svg
       viewBox="0 0 200 170"
@@ -27,23 +59,60 @@ export function BrandMark({
       className={cn("cat-glyph block w-auto", className)}
       data-tone={tone}
     >
+      <defs>
+        <clipPath id={leftClipId}>
+          <ellipse cx="76" cy="92" rx="21" ry="27" transform="rotate(-8 76 92)" />
+        </clipPath>
+        <clipPath id={rightClipId}>
+          <ellipse cx="124" cy="92" rx="21" ry="27" transform="rotate(8 124 92)" />
+        </clipPath>
+      </defs>
+
       <g fill="currentColor" stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
         <motion.g
-          style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
-          animate={{ opacity: perked ? 0 : 1, scale: perked ? 0.55 : 1 }}
-          transition={spring}
+          style={{ transformBox: "fill-box", transformOrigin: "50% 100%", rotate: earRotateL }}
         >
-          <path d="M52 64 C 45 48 43 32 47 23 C 49 18 55 17 59 21 L 83 42 Z" strokeWidth="5" />
-          <path d="M148 64 C 155 48 157 32 153 23 C 151 18 145 17 141 21 L 117 42 Z" strokeWidth="5" />
+          <motion.g
+            style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
+            animate={{ opacity: perked ? 0 : 1, scale: perked ? 0.55 : 1 }}
+            transition={spring}
+          >
+            <path d="M52 64 C 45 48 43 32 47 23 C 49 18 55 17 59 21 L 83 42 Z" strokeWidth="5" />
+          </motion.g>
+        </motion.g>
+        <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "50% 100%", rotate: earRotateR }}
+        >
+          <motion.g
+            style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
+            animate={{ opacity: perked ? 0 : 1, scale: perked ? 0.55 : 1 }}
+            transition={spring}
+          >
+            <path d="M148 64 C 155 48 157 32 153 23 C 151 18 145 17 141 21 L 117 42 Z" strokeWidth="5" />
+          </motion.g>
         </motion.g>
 
         <motion.g
-          style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
-          animate={{ opacity: perked ? 1 : 0, scale: perked ? 1 : 0.5 }}
-          transition={spring}
+          style={{ transformBox: "fill-box", transformOrigin: "50% 100%", rotate: earRotateL }}
         >
-          <path d="M57 68 C 51 47 58 19 64 8 C 67 1 73 2 76 8 L 96 46 Z" strokeWidth="5" />
-          <path d="M143 68 C 149 47 142 19 136 8 C 133 1 127 2 124 8 L 104 46 Z" strokeWidth="5" />
+          <motion.g
+            style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
+            animate={{ opacity: perked ? 1 : 0, scale: perked ? 1 : 0.5 }}
+            transition={spring}
+          >
+            <path d="M57 68 C 51 47 58 19 64 8 C 67 1 73 2 76 8 L 96 46 Z" strokeWidth="5" />
+          </motion.g>
+        </motion.g>
+        <motion.g
+          style={{ transformBox: "fill-box", transformOrigin: "50% 100%", rotate: earRotateR }}
+        >
+          <motion.g
+            style={{ transformBox: "fill-box", transformOrigin: "50% 100%" }}
+            animate={{ opacity: perked ? 1 : 0, scale: perked ? 1 : 0.5 }}
+            transition={spring}
+          >
+            <path d="M143 68 C 149 47 142 19 136 8 C 133 1 127 2 124 8 L 104 46 Z" strokeWidth="5" />
+          </motion.g>
         </motion.g>
 
         <path
@@ -54,41 +123,63 @@ export function BrandMark({
 
       <g>
         <motion.g
-          fill="var(--cat-eye)"
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          animate={{ opacity: perked ? 0 : 1, scale: perked ? 0.6 : 1 }}
-          transition={spring}
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "50% 50%",
+            scaleX: eyeScaleX,
+            scaleY: eyeScaleY,
+          }}
         >
-          <path d="M62 92 C 68 86 87 86 94 92 C 93 103 86 113 78 113 C 69 113 62 104 62 92 Z" />
-          <path d="M138 92 C 132 86 113 86 106 92 C 107 103 114 113 122 113 C 131 113 138 104 138 92 Z" />
-        </motion.g>
-        <motion.g
-          fill="currentColor"
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          animate={{ opacity: perked ? 0 : 1, scale: perked ? 0.6 : 1 }}
-          transition={spring}
-        >
-          <path d="M76 88 C 79 99 79 106 76 108 C 73 106 73 99 76 88 Z" />
-          <path d="M124 88 C 121 99 121 106 124 108 C 127 106 127 99 124 88 Z" />
+          <ellipse
+            cx="76"
+            cy="92"
+            rx="21"
+            ry="27"
+            transform="rotate(-8 76 92)"
+            fill="var(--cat-eye)"
+          />
+          <g clipPath={`url(#${leftClipId})`}>
+            <motion.g style={{ x: pupilX, y: pupilY }}>
+              <ellipse
+                cx="79"
+                cy="89"
+                rx="4.5"
+                ry="10"
+                transform="rotate(6 79 89)"
+                fill="currentColor"
+              />
+            </motion.g>
+          </g>
         </motion.g>
 
         <motion.g
-          fill="var(--cat-eye)"
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          animate={{ opacity: perked ? 1 : 0, scale: perked ? 1 : 0.6 }}
-          transition={spring}
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "50% 50%",
+            scaleX: eyeScaleX,
+            scaleY: eyeScaleY,
+          }}
         >
-          <ellipse cx="76" cy="92" rx="21" ry="27" transform="rotate(-8 76 92)" />
-          <ellipse cx="124" cy="92" rx="21" ry="27" transform="rotate(8 124 92)" />
-        </motion.g>
-        <motion.g
-          fill="currentColor"
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          animate={{ opacity: perked ? 1 : 0, scale: perked ? 1 : 0.6 }}
-          transition={spring}
-        >
-          <ellipse cx="79" cy="89" rx="4.5" ry="10" transform="rotate(6 79 89)" />
-          <ellipse cx="121" cy="89" rx="4.5" ry="10" transform="rotate(-6 121 89)" />
+          <ellipse
+            cx="124"
+            cy="92"
+            rx="21"
+            ry="27"
+            transform="rotate(8 124 92)"
+            fill="var(--cat-eye)"
+          />
+          <g clipPath={`url(#${rightClipId})`}>
+            <motion.g style={{ x: pupilX, y: pupilY }}>
+              <ellipse
+                cx="121"
+                cy="89"
+                rx="4.5"
+                ry="10"
+                transform="rotate(-6 121 89)"
+                fill="currentColor"
+              />
+            </motion.g>
+          </g>
         </motion.g>
       </g>
 

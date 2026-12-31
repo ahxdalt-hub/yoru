@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { CinematicVideo } from "@/components/media/CinematicVideo";
+import { NightSignPlate } from "@/components/home/NightSignPlate";
 import { Reveal } from "@/components/motion/Reveal";
 import { RevealFrame } from "@/components/motion/RevealFrame";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { site } from "@/data/site";
-import { filmClips } from "@/lib/media";
 
 export function ClosingSection() {
   return (
@@ -18,25 +17,20 @@ export function ClosingSection() {
         <Reveal>
           <RevealFrame>
             <figure className="relative overflow-hidden bg-ink-2">
-              <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
-                <CinematicVideo
-                  clip={filmClips.tokyo}
-                  videoClassName="object-cover object-[center_55%] saturate-[0.82] contrast-[1.05] brightness-[0.8]"
-                  rootMargin="320px 0px"
-                />
+              <div className="relative overflow-hidden">
+                <NightSignPlate />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/15"
+                  className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/10"
                 />
-                <span aria-hidden="true" className="plate-grain" />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-4 border border-paper/10 sm:inset-6"
                 />
                 <figcaption className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-1 text-label text-paper/80 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
-                  <span>Fig. 05 — 夜の街</span>
+                  <span>Fig. 02 — 夜の灯</span>
                   <span className="text-mist/70">
-                    Tokyo, after dark — Mixkit
+                    Night lights, out of focus — YORU
                   </span>
                 </figcaption>
               </div>

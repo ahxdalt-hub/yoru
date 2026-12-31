@@ -4,7 +4,6 @@ import { InterestsSection } from "@/components/home/InterestsSection";
 import { IntroSection } from "@/components/home/IntroSection";
 import { PhilosophySection } from "@/components/home/PhilosophySection";
 import { WorkShowcase } from "@/components/home/WorkShowcase";
-import { FilmInterlude } from "@/components/media/FilmInterlude";
 import { Marquee } from "@/components/layout/Marquee";
 
 export default function HomePage() {
@@ -14,7 +13,6 @@ export default function HomePage() {
       <IntroSection />
       <WorkShowcase />
       <Marquee />
-      <FilmInterlude />
       <PhilosophySection />
       <InterestsSection />
       <ClosingSection />

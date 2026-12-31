@@ -12,7 +12,7 @@ import {
 import { Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type SoundKind = "hover" | "click" | "confirm";
+type SoundKind = "hover" | "click" | "confirm" | "cursor" | "drag";
 
 interface SoundContextValue {
   enabled: boolean;
@@ -63,6 +63,80 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     if (!ctx) return;
 
     const now = ctx.currentTime;
+
+    if (kind === "cursor") {
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2600, now);
+      filter.frequency.exponentialRampToValueAtTime(900, now + 0.14);
+      filter.Q.setValueAtTime(0.7, now);
+      filter.connect(ctx.destination);
+
+      const body = ctx.createOscillator();
+      const bodyGain = ctx.createGain();
+      body.type = "sine";
+      body.frequency.setValueAtTime(620, now);
+      body.frequency.exponentialRampToValueAtTime(350, now + 0.09);
+      bodyGain.gain.setValueAtTime(0.0001, now);
+      bodyGain.gain.exponentialRampToValueAtTime(0.032, now + 0.006);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      body.connect(bodyGain);
+      bodyGain.connect(filter);
+      body.start(now);
+      body.stop(now + 0.18);
+
+      const top = ctx.createOscillator();
+      const topGain = ctx.createGain();
+      top.type = "triangle";
+      top.frequency.setValueAtTime(1240, now);
+      top.frequency.exponentialRampToValueAtTime(760, now + 0.055);
+      topGain.gain.setValueAtTime(0.0001, now);
+      topGain.gain.exponentialRampToValueAtTime(0.008, now + 0.004);
+      topGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+      top.connect(topGain);
+      topGain.connect(filter);
+      top.start(now);
+      top.stop(now + 0.09);
+      return;
+    }
+
+    if (kind === "drag") {
+      const duration = 0.34;
+      const buffer = ctx.createBuffer(
+        1,
+        Math.floor(ctx.sampleRate * duration),
+        ctx.sampleRate
+      );
+      const data = buffer.getChannelData(0);
+      let smooth = 0;
+      for (let i = 0; i < data.length; i++) {
+        const white = Math.random() * 2 - 1;
+        smooth = (smooth + 0.035 * white) / 1.035;
+        data[i] = smooth * 3.4;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.Q.setValueAtTime(0.8, now);
+      filter.frequency.setValueAtTime(360, now);
+      filter.frequency.exponentialRampToValueAtTime(1600, now + 0.22);
+      filter.frequency.exponentialRampToValueAtTime(700, now + duration);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + duration);
+      return;
+    }
+
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 

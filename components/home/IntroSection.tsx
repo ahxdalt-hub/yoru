@@ -77,7 +77,7 @@ export function IntroSection() {
               ratio="aspect-[4/5]"
               sizes="(min-width: 1024px) 32vw, 100vw"
               strength={7}
-              caption="Fig. 02 — The desk, after hours"
+              caption="Fig. 01 — The desk, after hours"
               credit="Pexels"
               imgClassName="saturate-[0.85] contrast-[1.03]"
             />

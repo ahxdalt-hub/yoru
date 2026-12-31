@@ -83,6 +83,3 @@ export const heroVideoCredit = {
   source: "Coverr",
   url: "https://coverr.co/videos/the-vessel-sky-view-aeoa1lvin5",
 };
-
-export const previewNote =
-  "Project previews are live captures of each project's website.";
