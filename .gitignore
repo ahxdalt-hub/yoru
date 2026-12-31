@@ -25,3 +25,6 @@ next-env.d.ts
 
 # local agent workspace
 /.commandcode/
+
+.vercel
+.env*
