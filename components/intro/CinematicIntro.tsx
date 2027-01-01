@@ -201,26 +201,26 @@ export function CinematicIntro() {
         .fromTo(
           rail,
           { opacity: 0, y: -8 },
-          { opacity: 1, y: 0, duration: 0.55 },
+          { opacity: 1, y: 0, duration: 0.65 },
           0
         )
-        .fromTo(frame, { opacity: 0 }, { opacity: 1, duration: 0.7 }, 0)
+        .fromTo(frame, { opacity: 0 }, { opacity: 1, duration: 0.85 }, 0)
         .fromTo(
           seam,
           { opacity: 0, scaleY: 0.2 },
-          { opacity: 1, scaleY: 1, duration: 0.52, ease: "power2.out" },
+          { opacity: 1, scaleY: 1, duration: 0.65, ease: "power2.out" },
           0.02
         )
         .to(
           seam,
-          { opacity: 0, scaleY: 0.5, duration: 0.34, ease: "power2.in" },
-          0.44
+          { opacity: 0, scaleY: 0.5, duration: 0.42, ease: "power2.in" },
+          0.58
         )
         .fromTo(
           caption,
           { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.62 },
-          0.3
+          { opacity: 1, y: 0, duration: 0.7 },
+          0.38
         )
         .fromTo(
           letters,
@@ -228,11 +228,11 @@ export function CinematicIntro() {
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.86,
-            stagger: 0.055,
+            duration: 1.05,
+            stagger: 0.07,
             ease: "expo.out",
           },
-          0.24
+          0.3
         )
         .fromTo(
           stamp,
@@ -241,34 +241,34 @@ export function CinematicIntro() {
             opacity: 1,
             scale: 1,
             rotate: 0,
-            duration: 0.76,
+            duration: 0.9,
             ease: "back.out(2.1)",
           },
-          0.5
+          0.68
         )
         .fromTo(
           rule,
           { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 0.85 },
-          0.42
+          { scaleX: 1, opacity: 1, duration: 1.0 },
+          0.52
         )
         .fromTo(
           copy,
           { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          0.56
+          { opacity: 1, y: 0, duration: 0.7 },
+          0.72
         )
         .fromTo(
           vertical,
           { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.72 },
-          0.42
+          { opacity: 1, y: 0, duration: 0.85 },
+          0.52
         )
         .fromTo(
           progressRow,
           { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.55 },
-          0.46
+          { opacity: 1, y: 0, duration: 0.65 },
+          0.58
         );
 
       let lastPct = -1;
@@ -277,7 +277,7 @@ export function CinematicIntro() {
         progress,
         {
           value: 1,
-          duration: 1.02,
+          duration: 1.85,
           ease: "power1.inOut",
           onUpdate: () => {
             const p = progress.value;
@@ -291,61 +291,61 @@ export function CinematicIntro() {
             }
           },
         },
-        0.5
+        0.55
       );
 
       if (sceneState) {
         timeline
-          .to(sceneState, { cameraZ: 12.8, duration: 1.32, ease: "power2.out" }, 0.06)
-          .to(sceneState, { gateOpen: 1, duration: 0.92, ease: "expo.out" }, 0.04)
-          .to(sceneState, { photoOpacity: 0.95, duration: 1.0, ease: "power2.out" }, 0.06)
-          .to(sceneState, { photoScale: 1.02, duration: 1.36, ease: "power2.out" }, 0.04)
-          .to(sceneState, { exposure: 1.05, duration: 0.9, ease: "power2.out" }, 0.02)
-          .to(sceneState, { plaqueZ: 0, duration: 0.95, ease: "expo.out" }, 0.12)
+          .to(sceneState, { cameraZ: 12.8, duration: 1.9, ease: "power2.out" }, 0.08)
+          .to(sceneState, { gateOpen: 1, duration: 1.25, ease: "expo.out" }, 0.05)
+          .to(sceneState, { photoOpacity: 0.95, duration: 1.35, ease: "power2.out" }, 0.08)
+          .to(sceneState, { photoScale: 1.02, duration: 1.85, ease: "power2.out" }, 0.05)
+          .to(sceneState, { exposure: 1.05, duration: 1.15, ease: "power2.out" }, 0.02)
+          .to(sceneState, { plaqueZ: 0, duration: 1.25, ease: "expo.out" }, 0.15)
           .to(
             sceneState,
             {
               plaqueRotX: 0,
               plaqueRotY: 0,
               plaqueScale: 1,
-              duration: 0.95,
+              duration: 1.25,
               ease: "expo.out",
             },
-            0.12
+            0.15
           )
-          .to(sceneState, { ringRot: -0.35, duration: 1.1, ease: "expo.out" }, 0.18)
-          .to(sceneState, { sheen: 1, duration: 0.9, ease: "power1.inOut" }, 0.35)
+          .to(sceneState, { ringRot: -0.35, duration: 1.55, ease: "expo.out" }, 0.22)
+          .to(sceneState, { sheen: 1, duration: 1.2, ease: "power1.inOut" }, 0.45)
           .to(
             sceneState,
-            { sealScale: 1, duration: 0.68, ease: "back.out(2.6)" },
-            0.56
-          )
-          .to(
-            sceneState,
-            { sealScale: 1.14, duration: 0.12, ease: "power2.out" },
-            1.56
+            { sealScale: 1, duration: 0.9, ease: "back.out(2.6)" },
+            0.75
           )
           .to(
             sceneState,
-            { sealScale: 1, duration: 0.2, ease: "power2.inOut" },
-            1.68
+            { sealScale: 1.14, duration: 0.16, ease: "power2.out" },
+            2.42
           )
-          .to(sceneState, { exit: 1, duration: 0.42, ease: "power2.in" }, 1.58);
+          .to(
+            sceneState,
+            { sealScale: 1, duration: 0.24, ease: "power2.inOut" },
+            2.58
+          )
+          .to(sceneState, { exit: 1, duration: 0.42, ease: "power2.in" }, 2.58);
       }
 
       timeline
-        .to(exitLine, { opacity: 1, duration: 0.01 }, 1.5)
+        .to(exitLine, { opacity: 1, duration: 0.01 }, 2.5)
         .fromTo(
           exitLine,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.28, ease: "power2.in" },
-          1.5
+          { scaleX: 1, duration: 0.32, ease: "power2.in" },
+          2.5
         )
-        .to(exitLine, { opacity: 0, duration: 0.22, ease: "linear" }, 1.82)
+        .to(exitLine, { opacity: 0, duration: 0.18, ease: "linear" }, 2.82)
         .to(
           overlay,
           { yPercent: -100, duration: 0.42, ease: "power4.inOut" },
-          1.58
+          2.58
         );
     };
 
