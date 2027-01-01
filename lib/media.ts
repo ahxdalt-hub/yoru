@@ -42,6 +42,13 @@ export const filmClips = {
 
 export type FilmClipName = keyof typeof filmClips;
 
+export const introPhotoCredit = {
+  title: "Moody night alley with lanterns in Kyoto, Japan",
+  author: "Julien",
+  source: "Pexels",
+  url: "https://www.pexels.com/photo/moody-night-alley-with-lanterns-in-kyoto-japan-36684634/",
+};
+
 export const footageLicenseLinks = [
   {
     label: "Coverr",
