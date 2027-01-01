@@ -277,7 +277,7 @@ export function CinematicIntro() {
         progress,
         {
           value: 1,
-          duration: 1.85,
+          duration: 1.7,
           ease: "power1.inOut",
           onUpdate: () => {
             const p = progress.value;
@@ -322,30 +322,30 @@ export function CinematicIntro() {
           )
           .to(
             sceneState,
-            { sealScale: 1.14, duration: 0.16, ease: "power2.out" },
-            2.42
+            { sealScale: 1.14, duration: 0.14, ease: "power2.out" },
+            2.24
           )
           .to(
             sceneState,
-            { sealScale: 1, duration: 0.24, ease: "power2.inOut" },
-            2.58
+            { sealScale: 1, duration: 0.22, ease: "power2.inOut" },
+            2.38
           )
-          .to(sceneState, { exit: 1, duration: 0.42, ease: "power2.in" }, 2.58);
+          .to(sceneState, { exit: 1, duration: 0.42, ease: "power2.in" }, 2.38);
       }
 
       timeline
-        .to(exitLine, { opacity: 1, duration: 0.01 }, 2.5)
+        .to(exitLine, { opacity: 1, duration: 0.01 }, 2.32)
         .fromTo(
           exitLine,
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.32, ease: "power2.in" },
-          2.5
+          { scaleX: 1, duration: 0.3, ease: "power2.in" },
+          2.32
         )
-        .to(exitLine, { opacity: 0, duration: 0.18, ease: "linear" }, 2.82)
+        .to(exitLine, { opacity: 0, duration: 0.18, ease: "linear" }, 2.62)
         .to(
           overlay,
           { yPercent: -100, duration: 0.42, ease: "power4.inOut" },
-          2.58
+          2.38
         );
     };
 
